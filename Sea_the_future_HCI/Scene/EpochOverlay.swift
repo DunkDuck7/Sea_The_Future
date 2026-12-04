@@ -2,15 +2,19 @@ import SwiftUI
 
 /// Cross-fades between the overlay for each timeline stop. Under higher emissions the
 /// future lines slide further inland (down the screen), like the paper Wizard-of-Oz move.
+/// Only the projection moves: today's edge, the sea level and the house label stay put.
 struct OverlayStack: View {
     @EnvironmentObject private var app: AppState
 
     var body: some View {
         ZStack {
             ForEach(Epoch.allCases) { epoch in
-                EpochOverlay(epoch: epoch)
-                    .opacity(epoch == app.epoch ? 1 : 0)
-                    .offset(y: app.emissions == .higher ? epoch.higherEmissionsOffset : 0)
+                ZStack {
+                    EpochOverlay(epoch: epoch, layer: .reference)
+                    EpochOverlay(epoch: epoch, layer: .projection)
+                        .offset(y: app.emissions == .higher ? epoch.higherEmissionsOffset : 0)
+                }
+                .opacity(epoch == app.epoch ? 1 : 0)
             }
         }
         .animation(.easeInOut(duration: 0.3), value: app.epoch)
@@ -20,38 +24,58 @@ struct OverlayStack: View {
     }
 }
 
-/// The lines and labels drawn over the scene for one timeline stop.
+/// The lines and labels drawn over the scene for one timeline stop, split into two layers
+/// so the emissions setting can move the projection without moving today's edge.
 struct EpochOverlay: View {
+    enum Layer {
+        /// Things that never move with emissions: today's edge, the sea level and the house label.
+        case reference
+        /// The past or future edge, its shaded range and its label.
+        case projection
+    }
+
     let epoch: Epoch
+    let layer: Layer
 
     var body: some View {
         Canvas { context, size in
             let painter = OverlayPainter(context: context, size: size)
-
-            // Today's edge appears at every stop so the other lines have something to compare with.
-            painter.edgeLine(shift: 0, colour: Theme.ink, width: 2, dash: [3, 5])
-            painter.label("Edge today", at: painter.point(8, 318), colour: Theme.ink)
-
-            switch epoch {
-            case .now:
-                break
-            case .y1950, .y2000:
-                painter.edgeLine(shift: epoch.edgeShift, colour: Theme.ink, width: 4, dash: [0.1, 8])
-                painter.label("Edge in \(epoch.label)", at: painter.point(8, 282 + epoch.edgeShift), colour: Theme.ink)
-            case .y2050:
-                painter.seaLevel(for: epoch)
-                painter.band(shift: epoch.edgeShift, halfWidth: 9, colour: Theme.teal)
-                painter.edgeLine(shift: epoch.edgeShift, colour: Theme.teal, width: 3, dash: [10, 6])
-                painter.label("Likely edge, 2050", at: painter.point(8, 376), colour: Theme.teal)
-            case .y2100:
-                painter.seaLevel(for: epoch)
-                painter.band(shift: epoch.edgeShift, halfWidth: 14, colour: Theme.coral)
-                painter.edgeLine(shift: epoch.edgeShift, colour: Theme.coral, width: 4)
-                painter.label("Likely edge, 2100", at: painter.point(150, 400), colour: Theme.coral)
-                painter.houseAtRisk()
+            switch layer {
+            case .reference: drawReference(with: painter)
+            case .projection: drawProjection(with: painter)
             }
         }
         .allowsHitTesting(false)
+    }
+
+    private func drawReference(with painter: OverlayPainter) {
+        // Today's edge appears at every stop so the other lines have something to compare with.
+        painter.edgeLine(shift: 0, colour: Theme.ink, width: 2, dash: [3, 5])
+        painter.label("Edge today", at: painter.point(8, 318), colour: Theme.ink)
+        if epoch.isFuture {
+            painter.seaLevel(for: epoch)
+        }
+        if epoch == .y2100 {
+            painter.houseAtRisk()
+        }
+    }
+
+    private func drawProjection(with painter: OverlayPainter) {
+        switch epoch {
+        case .now:
+            break
+        case .y1950, .y2000:
+            painter.edgeLine(shift: epoch.edgeShift, colour: Theme.ink, width: 4, dash: [0.1, 8])
+            painter.label("Edge in \(epoch.label)", at: painter.point(8, 282 + epoch.edgeShift), colour: Theme.ink)
+        case .y2050:
+            painter.band(shift: epoch.edgeShift, halfWidth: 9, colour: Theme.teal)
+            painter.edgeLine(shift: epoch.edgeShift, colour: Theme.teal, width: 3, dash: [10, 6])
+            painter.label("Likely edge, 2050", at: painter.point(8, 376), colour: Theme.teal)
+        case .y2100:
+            painter.band(shift: epoch.edgeShift, halfWidth: 14, colour: Theme.coral)
+            painter.edgeLine(shift: epoch.edgeShift, colour: Theme.coral, width: 4)
+            painter.label("Likely edge, 2100", at: painter.point(150, 400), colour: Theme.coral)
+        }
     }
 }
 
@@ -125,7 +149,8 @@ private struct OverlayPainter {
 #Preview("Overlay, 1950") {
     ZStack {
         CliffScene()
-        EpochOverlay(epoch: .y1950)
+        EpochOverlay(epoch: .y1950, layer: .reference)
+        EpochOverlay(epoch: .y1950, layer: .projection)
     }
     .ignoresSafeArea()
 }
@@ -133,7 +158,8 @@ private struct OverlayPainter {
 #Preview("Overlay, 2100") {
     ZStack {
         CliffScene()
-        EpochOverlay(epoch: .y2100)
+        EpochOverlay(epoch: .y2100, layer: .reference)
+        EpochOverlay(epoch: .y2100, layer: .projection)
     }
     .ignoresSafeArea()
 }
