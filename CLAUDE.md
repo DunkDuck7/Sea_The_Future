@@ -26,7 +26,8 @@ Guidance for AI agents (and people) working on this repository. Read this and `R
 
 - **One shared state object.** `AppState` (an `ObservableObject`) is created in `SeaTheFutureApp` and injected with `.environmentObject`. Screens read it with `@EnvironmentObject private var app: AppState`. Screen-only state (a text field, a sheet flag) stays in `@State` inside the screen.
 - **Value-based navigation.** `RootView` owns `NavigationStack(path: $app.path)`. Push a screen with `NavigationLink(value: Screen.x)` or by appending to `app.path`. Multi-step jumps live in `AppState` (`returnToLiveView()`, `submitPhoto(...)`).
-- **Drawn scene, not AR.** `CliffScene` draws the cliff top in a fixed 296 × 496 design space (`SceneGeometry`) scaled to fit. `EpochOverlay` draws the edge lines for each time over it. With "Use the camera" on, `CameraFeed` shows the real camera underneath the overlays.
+- **Drawn scene, not AR.** The drawn cliff stands in for the camera so the prototype can be tested away from the coast. "Use real camera" is a prototype-only switch, not part of the design being tested.
+- **Drawing details.** `CliffScene` draws the cliff top in a fixed 296 × 496 design space (`SceneGeometry`) scaled to fit. `EpochOverlay` draws the edge lines for each time over it. With "Use real camera" on (Settings, under "Prototype only"), `CameraFeed` shows the real camera underneath the overlays.
 - **Timeline.** `Epoch` lists the slider stops (1950, 2000, Now, 2050, 2100) and where each edge sits. Keep as many past stops as future ones so Now stays in the middle. The slider, overlays and VoiceOver all read from it, so a new date only needs changes in `Epoch.swift` (and a drawing case in `EpochOverlay` if it needs a new style).
 
 ## Where things go

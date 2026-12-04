@@ -45,7 +45,7 @@ Sea_the_future_HCI/
 │   ├── SceneGeometry.swift     296 × 496 design space and today's edge
 │   ├── CliffScene.swift        The drawn cliff top, and LiveBackdrop
 │   ├── EpochOverlay.swift      Edge lines and labels for each time
-│   └── CameraFeed.swift        Real camera (Settings > Use the camera)
+│   └── CameraFeed.swift        Real camera (Settings > Prototype only > Use real camera)
 ├── Screens/        One file per screen, named as in the paper prototype
 │   ├── HomeView.swift          S1
 │   ├── SafetyView.swift        S2
@@ -85,7 +85,7 @@ Xcode picks up any file you add inside `Sea_the_future_HCI/` automatically. You 
 - On Explain, "Show on the cliff" goes back to the live view at 2050.
 - Long-press the dark "Edge: 9 m ahead" pill to show the Step back warning (facilitator trigger).
 - Right-hand buttons: Explain, Log photo, How sure?. Send to scientists leads to Your contribution, then My contributions.
-- For the real camera: Settings > Use the camera, on a real iPhone (the Simulator has no camera). Drag up or down on the live view to line the lines up with the real horizon.
+- For the real camera: Settings > Prototype only > Use real camera, on a real iPhone (the Simulator has no camera). Drag up or down on the live view to line the lines up with the real horizon.
 - Record with Control Centre > Screen Recording.
 
 ## Be honest about the data

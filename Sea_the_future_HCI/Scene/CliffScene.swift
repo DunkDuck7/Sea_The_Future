@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The drawn scene, with the real camera on top when "Use the camera" is on in Settings.
+/// The drawn scene, with the real camera on top when "Use real camera" is on in Settings
+/// (a prototype-only option).
 /// The drawing stands in for the camera in the Simulator, in previews, and when the
 /// camera is off. No ARKit.
 struct LiveBackdrop: View {

@@ -25,7 +25,6 @@ struct SettingsView: View {
             }
 
             Section {
-                Toggle("Use the camera", isOn: $app.useCamera)
                 Toggle("Vibrate near the edge", isOn: $app.vibrate)
                 Toggle("Blur faces in photos", isOn: $app.blurFaces)
                 HStack {
@@ -34,8 +33,16 @@ struct SettingsView: View {
                     Image(systemName: "chevron.right")
                         .foregroundStyle(Theme.mid)
                 }
+            }
+
+            // Not part of the design being tested: lets the prototype show a drawn cliff
+            // when testing away from the coast, or the real camera to show it could work.
+            Section {
+                Toggle("Use real camera", isOn: $app.useCamera)
+            } header: {
+                Text("Prototype only")
             } footer: {
-                Text("With the camera on, the lines sit over what your phone sees. Drag up or down on the live view to line them up with the horizon.")
+                Text("This prototype shows a drawn cliff so it can be tested away from the coast. Turn this on to see your phone's camera instead, then drag up or down on the live view to line the lines up with the horizon.")
             }
         }
         .tint(Theme.teal)
