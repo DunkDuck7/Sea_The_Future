@@ -42,7 +42,7 @@ struct SettingsView: View {
             } header: {
                 Text("Prototype only")
             } footer: {
-                Text("This prototype shows a drawn cliff so it can be tested away from the coast. Turn this on to see your phone's camera instead, then drag up or down on the live view to line the lines up with the horizon.")
+                Text("This prototype shows a drawn cliff so it can be tested away from the coast. Turn this on to use your phone's camera instead (a real iPhone only; the Simulator shows black), then drag up or down on the live view to line the lines up with the horizon.")
             }
         }
         .tint(Theme.teal)

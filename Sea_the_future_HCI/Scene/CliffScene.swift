@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// The drawn scene, with the real camera on top when "Use real camera" is on in Settings
-/// (a prototype-only option).
+/// The drawn scene, or the real camera when "Use real camera" is on in Settings (a
+/// prototype-only option). With the camera on, the background is black, like any camera
+/// app starting up, so the drawn cliff never flashes through while the camera connects.
 /// The drawing stands in for the camera in the Simulator, in previews, and when the
 /// camera is off. No ARKit.
 struct LiveBackdrop: View {
@@ -9,9 +10,11 @@ struct LiveBackdrop: View {
 
     var body: some View {
         ZStack {
-            CliffScene()
             if app.useCamera {
+                Color.black
                 CameraFeed()
+            } else {
+                CliffScene()
             }
         }
     }

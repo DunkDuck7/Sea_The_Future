@@ -3,7 +3,7 @@ import UIKit
 
 /// S5: take today's photo, lined up with an earlier one, and add the conditions.
 ///
-/// With the real camera on, the shutter takes a photo (tap it again to retake), and
+/// With the real camera on, the shutter takes a photo, Retake clears it, and
 /// "Send to scientists" takes one first if you haven't. With the camera off, the drawn
 /// cliff stands in for the camera and the contribution is sent without a photo.
 struct AddPhotoView: View {
@@ -73,17 +73,21 @@ struct AddPhotoView: View {
             .croppedLikePhoto()
 
             VStack {
-                Text(photo == nil ? "Line up with the old photo" : "Photo taken")
+                Text(photo == nil ? "Line up with the old photo" : "Photo taken. Check it lines up.")
                     .font(.caption.bold())
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(.regularMaterial, in: Capsule())
                 Spacer()
-                shutter
+                if photo == nil {
+                    shutter
+                } else {
+                    retakeButton
+                }
             }
-            .padding(10)
+            .padding(12)
         }
-        .frame(height: 210)
+        .frame(height: 380)
         .clipShape(RoundedRectangle(cornerRadius: 20))
     }
 
@@ -92,26 +96,20 @@ struct AddPhotoView: View {
     private var shutter: some View {
         if app.useCamera {
             Button {
-                Task { await shutterTapped() }
+                Task { await takePhoto() }
             } label: {
                 ZStack {
                     Circle()
                         .stroke(Color.white, lineWidth: 4)
-                        .frame(width: 54, height: 54)
-                    if photo == nil {
-                        Circle()
-                            .fill(Color.white.opacity(0.85))
-                            .frame(width: 42, height: 42)
-                    } else {
-                        Image(systemName: "arrow.counterclockwise")
-                            .font(.title3.bold())
-                            .foregroundStyle(.white)
-                    }
+                        .frame(width: 64, height: 64)
+                    Circle()
+                        .fill(Color.white.opacity(isTakingPhoto ? 0.4 : 0.85))
+                        .frame(width: 50, height: 50)
                 }
             }
             .buttonStyle(.plain)
             .disabled(isTakingPhoto)
-            .accessibilityLabel(photo == nil ? "Take photo" : "Retake photo")
+            .accessibilityLabel("Take photo")
         } else {
             Circle()
                 .stroke(Color.white, lineWidth: 4)
@@ -119,16 +117,22 @@ struct AddPhotoView: View {
         }
     }
 
-    // MARK: Actions
-
-    /// Takes a photo, or clears the current one so it can be retaken.
-    private func shutterTapped() async {
-        if photo != nil {
+    /// Shown once a photo is taken: clears it and goes back to the camera.
+    private var retakeButton: some View {
+        Button {
             photo = nil
-        } else {
-            await takePhoto()
+        } label: {
+            Label("Retake photo", systemImage: "arrow.counterclockwise")
+                .font(.subheadline.bold())
+                .padding(.horizontal, 18)
+                .padding(.vertical, 12)
+                .background(.regularMaterial, in: Capsule())
+                .foregroundStyle(Theme.ink)
         }
+        .buttonStyle(.plain)
     }
+
+    // MARK: Actions
 
     private func takePhoto() async {
         isTakingPhoto = true
