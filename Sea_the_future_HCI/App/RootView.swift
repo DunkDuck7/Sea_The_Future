@@ -1,33 +1,24 @@
 import SwiftUI
 
-@main
-struct CoastalARApp: App {
-    @StateObject private var app = AppState()
-
-    var body: some Scene {
-        WindowGroup {
-            RootView().environmentObject(app)
-        }
-    }
-}
-
+/// Hosts the navigation stack. Every screen after Home is pushed by appending a
+/// `Screen` to `AppState.path`, so the whole flow is controlled from one place.
 struct RootView: View {
-    @EnvironmentObject var app: AppState
+    @EnvironmentObject private var app: AppState
 
     var body: some View {
         NavigationStack(path: $app.path) {
             HomeView()
                 .navigationDestination(for: Screen.self) { screen in
-                    destination(screen)
+                    destination(for: screen)
                 }
         }
         .fontDesign(.rounded)
-        .dynamicTypeSize(app.dynamicSize)
+        .dynamicTypeSize(app.textSize.dynamicTypeSize)
         .tint(Theme.ink)
     }
 
     @ViewBuilder
-    private func destination(_ screen: Screen) -> some View {
+    private func destination(for screen: Screen) -> some View {
         switch screen {
         case .safety: SafetyView()
         case .live: LiveARView()
@@ -42,9 +33,6 @@ struct RootView: View {
     }
 }
 
-// MARK: - Preview (shows in Xcode's Canvas: Editor > Canvas, or Option-Command-Return)
-
 #Preview("Whole app") {
-    RootView()
-        .environmentObject(AppState())
+    AppPreview()
 }
