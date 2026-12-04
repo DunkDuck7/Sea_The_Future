@@ -24,6 +24,8 @@ struct HomeView: View {
                     .buttonStyle(.app(.onDark))
                 NavigationLink("How it works?", value: Screen.howItWorks)
                     .buttonStyle(.app(.onDarkOutline))
+                NavigationLink("My contributions", value: Screen.myContributions)
+                    .buttonStyle(.app(.onDarkOutline))
                 NavigationLink("Settings", value: Screen.settings)
                     .buttonStyle(.app(.onDarkOutline))
                 Spacer().frame(height: 20)

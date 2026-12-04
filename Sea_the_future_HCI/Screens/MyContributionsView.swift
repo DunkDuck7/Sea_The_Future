@@ -1,6 +1,7 @@
 import SwiftUI
 
 /// S11: every photo the user has sent, and whether scientists have used it.
+/// Reached from Home, or from S7 after sending a photo.
 struct MyContributionsView: View {
     @EnvironmentObject private var app: AppState
 
@@ -16,8 +17,11 @@ struct MyContributionsView: View {
             Text("Used means scientists have included it in their review.")
                 .font(.footnote)
                 .foregroundStyle(Theme.mid)
-            Button("Back to AR view") { app.returnToLiveView() }
-                .buttonStyle(.app(.primary))
+            // Only offered when the live view is behind this screen. From Home, Back is enough.
+            if app.path.contains(.live) {
+                Button("Back to AR view") { app.returnToLiveView() }
+                    .buttonStyle(.app(.primary))
+            }
         }
         .navigationTitle("My contributions")
         .navigationBarTitleDisplayMode(.inline)
@@ -51,6 +55,10 @@ private struct ContributionRow: View {
     }
 }
 
-#Preview("S11 My contributions") {
+#Preview("S11 My contributions, from Home") {
+    AppPreview(path: [.myContributions])
+}
+
+#Preview("S11 My contributions, after sending") {
     AppPreview(path: [.safety, .live, .contribution, .myContributions])
 }

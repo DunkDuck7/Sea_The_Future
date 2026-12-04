@@ -85,6 +85,7 @@ Xcode picks up any file you add inside `Sea_the_future_HCI/` automatically. You 
 - On Explain, "Show on the cliff" goes back to the live view at 2050.
 - Long-press the dark "Edge: 9 m ahead" pill to show the Step back warning (facilitator trigger).
 - Right-hand buttons: Explain, Log photo, How sure?. Send to scientists leads to Your contribution, then My contributions.
+- My contributions can also be opened straight from Home, without logging a new photo.
 - For the real camera: Settings > Prototype only > Use real camera, on a real iPhone (the Simulator has no camera). Drag up or down on the live view to line the lines up with the real horizon.
 - Record with Control Centre > Screen Recording.
 
