@@ -27,7 +27,13 @@ struct LiveARView: View {
                 }
                 Spacer()
                 if app.epoch.isFuture {
-                    predictionChip
+                    // Spacers either side centre the chip without widening its touch area,
+                    // so drags beside it still reach the horizon drag area underneath.
+                    HStack {
+                        Spacer()
+                        predictionChip
+                        Spacer()
+                    }
                 }
                 if app.useCamera {
                     horizonHint
@@ -159,7 +165,6 @@ struct LiveARView: View {
             .background(.regularMaterial, in: Capsule())
             .foregroundStyle(Theme.ink)
         }
-        .frame(maxWidth: .infinity)
         .accessibilityHint("Opens how sure this prediction is")
     }
 
