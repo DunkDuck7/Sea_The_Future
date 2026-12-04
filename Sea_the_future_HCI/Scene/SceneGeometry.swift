@@ -5,6 +5,7 @@ import SwiftUI
 /// in `CliffScene` and `EpochOverlay` are in this space.
 enum SceneGeometry {
     static let size = CGSize(width: 296, height: 496)
+    static let aspectRatio = size.width / size.height
 
     /// Today's cliff edge, left to right.
     static let edge: [CGPoint] = [
@@ -52,5 +53,18 @@ extension Path {
     init(polygon points: [CGPoint]) {
         self.init(polyline: points)
         closeSubpath()
+    }
+}
+
+extension View {
+    /// Keeps the scene's proportions and crops it to fill the frame, like a photo,
+    /// instead of stretching it. Used for the small scene pictures. The full-screen
+    /// live view still stretches, so its overlays stay lined up with the scene.
+    func croppedLikePhoto() -> some View {
+        Color.clear
+            .overlay {
+                self.aspectRatio(SceneGeometry.aspectRatio, contentMode: .fill)
+            }
+            .clipped()
     }
 }

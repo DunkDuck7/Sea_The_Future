@@ -49,12 +49,11 @@ struct AddPhotoView: View {
     /// Camera view with a faint dashed outline of the earlier photo to line up with.
     private var viewfinder: some View {
         ZStack {
-            LiveBackdrop()
-            Path { path in
-                path.move(to: CGPoint(x: 0, y: 130))
-                path.addLine(to: CGPoint(x: 420, y: 110))
+            ZStack {
+                LiveBackdrop()
+                OldPhotoOutline()
             }
-            .stroke(Color.white.opacity(0.9), style: StrokeStyle(lineWidth: 2.5, dash: [8, 6]))
+            .croppedLikePhoto()
             VStack {
                 Text("Line up with the old photo")
                     .font(.caption.bold())
@@ -70,6 +69,19 @@ struct AddPhotoView: View {
         }
         .frame(height: 210)
         .clipShape(RoundedRectangle(cornerRadius: 20))
+    }
+}
+
+/// Faint dashed line along the cliff edge in the earlier photo, to line today's photo up with.
+private struct OldPhotoOutline: View {
+    var body: some View {
+        Canvas { context, size in
+            let scale = SceneScale(canvas: size)
+            let line = Path(polyline: [scale.point(0, 307), scale.point(296, 262)])
+            context.stroke(line, with: .color(.white.opacity(0.9)),
+                           style: StrokeStyle(lineWidth: 2.5, dash: [8, 6]))
+        }
+        .allowsHitTesting(false)
     }
 }
 

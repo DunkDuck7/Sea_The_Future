@@ -32,7 +32,7 @@ Sea_the_future_HCI/
 │   └── AppState.swift          Everything the screens share
 ├── Model/          Plain data types
 │   ├── Screen.swift            One case per screen (S2 to S11)
-│   ├── Epoch.swift             Time slider stops: 1950, 1980, 2000, Now, 2050, 2100
+│   ├── Epoch.swift             Time slider stops: 1950, 2000, Now, 2050, 2100
 │   ├── Options.swift           Emissions, tide, waves, units, text size
 │   ├── Contribution.swift      A sent photo, plus sample data
 │   └── SiteData.swift          Illustrative text and figures for the demo site
@@ -80,7 +80,7 @@ Xcode picks up any file you add inside `Sea_the_future_HCI/` automatically. You 
 ## Using it for the video
 
 - Home > Live AR View > tick the three boxes > live view.
-- Drag the time slider from 1950 through Now to 2100. Flip Lower | Higher to see the future lines move.
+- Drag the time slider from 1950 through Now (in the middle) to 2100. Flip Lower | Higher to see the future lines move.
 - Long-press the dark "Edge: 9 m ahead" pill to show the Step back warning (facilitator trigger).
 - Right-hand buttons: Explain, Log photo, How sure?. Send to scientists leads to Your contribution, then My contributions.
 - For the real camera: Settings > Use the camera, on a real iPhone (the Simulator has no camera). Drag up or down on the live view to line the lines up with the real horizon.

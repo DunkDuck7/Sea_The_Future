@@ -56,6 +56,7 @@ struct ContributionView: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 CliffScene()
+                    .croppedLikePhoto()
                     .frame(height: 100)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                 Text("Earlier, \(SiteData.earlierPhotoYear)")
@@ -64,6 +65,7 @@ struct ContributionView: View {
             }
             VStack(alignment: .leading, spacing: 4) {
                 CliffScene()
+                    .croppedLikePhoto()
                     .frame(height: 100)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                 Text("You, today")

@@ -35,7 +35,7 @@ struct EpochOverlay: View {
             switch epoch {
             case .now:
                 break
-            case .y1950, .y1980, .y2000:
+            case .y1950, .y2000:
                 painter.edgeLine(shift: epoch.edgeShift, colour: Theme.ink, width: 4, dash: [0.1, 8])
                 painter.label("Edge in \(epoch.label)", at: painter.point(8, 282 + epoch.edgeShift), colour: Theme.ink)
             case .y2050:

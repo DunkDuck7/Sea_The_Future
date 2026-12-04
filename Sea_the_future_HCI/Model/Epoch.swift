@@ -1,13 +1,14 @@
 import Foundation
 
-/// The stops on the live view's time slider, oldest first.
+/// The stops on the live view's time slider, oldest first. Keep the same number of
+/// past and future stops so Now sits in the middle of the slider.
 ///
 /// To add or change a date, edit the cases and the three switches below. The slider,
 /// the overlays and VoiceOver all read from this enum, so nothing else needs changing.
 ///
 /// All distances are illustrative (see `SiteData`).
 enum Epoch: Int, CaseIterable, Identifiable {
-    case y1950, y1980, y2000, now, y2050, y2100
+    case y1950, y2000, now, y2050, y2100
 
     var id: Int { rawValue }
 
@@ -15,7 +16,6 @@ enum Epoch: Int, CaseIterable, Identifiable {
     var label: String {
         switch self {
         case .y1950: "1950"
-        case .y1980: "1980"
         case .y2000: "2000"
         case .now: "Now"
         case .y2050: "2050"
@@ -31,7 +31,6 @@ enum Epoch: Int, CaseIterable, Identifiable {
     var edgeShift: CGFloat {
         switch self {
         case .y1950: -36
-        case .y1980: -24
         case .y2000: -13
         case .now: 0
         case .y2050: 52
