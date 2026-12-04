@@ -33,8 +33,7 @@ private struct ContributionRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            CliffScene()
-                .croppedLikePhoto()
+            ContributionPhoto(photo: contribution.photo)
                 .frame(width: 64, height: 48)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
             VStack(alignment: .leading, spacing: 2) {

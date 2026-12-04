@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // Building blocks shared by more than one screen. A view used by only one screen
 // lives as a private struct in that screen's file instead.
@@ -64,5 +65,24 @@ struct SourcesSheet: View {
         }
         .presentationDetents([.medium])
         .preferredColorScheme(.light)
+    }
+}
+
+/// A contribution's photo, cropped to fill its frame. Falls back to the drawn scene when
+/// there is no photo (the sample contributions, or when the real camera is off).
+struct ContributionPhoto: View {
+    let photo: UIImage?
+
+    var body: some View {
+        Group {
+            if let photo {
+                Image(uiImage: photo)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                CliffScene()
+            }
+        }
+        .croppedLikePhoto()
     }
 }

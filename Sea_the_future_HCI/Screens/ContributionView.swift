@@ -64,8 +64,7 @@ struct ContributionView: View {
                     .foregroundStyle(Theme.mid)
             }
             VStack(alignment: .leading, spacing: 4) {
-                CliffScene()
-                    .croppedLikePhoto()
+                ContributionPhoto(photo: app.contributions.first?.photo)
                     .frame(height: 100)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                 Text("You, today")

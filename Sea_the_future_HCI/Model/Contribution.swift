@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 /// A photo the user has sent to scientists from S5.
 struct Contribution: Identifiable {
@@ -9,6 +10,8 @@ struct Contribution: Identifiable {
     let waves: Waves
     let note: String
     var used: Bool
+    /// The photo taken with the real camera. nil for the samples, and when the camera is off.
+    var photo: UIImage? = nil
 }
 
 extension Contribution {

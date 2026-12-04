@@ -1,12 +1,19 @@
 import SwiftUI
+import UIKit
 
 /// S5: take today's photo, lined up with an earlier one, and add the conditions.
+///
+/// With the real camera on, the shutter takes a photo (tap it again to retake), and
+/// "Send to scientists" takes one first if you haven't. With the camera off, the drawn
+/// cliff stands in for the camera and the contribution is sent without a photo.
 struct AddPhotoView: View {
     @EnvironmentObject private var app: AppState
 
     @State private var tide: Tide = .low
     @State private var waves: Waves = .calm
     @State private var note = ""
+    @State private var photo: UIImage?
+    @State private var isTakingPhoto = false
 
     var body: some View {
         Page {
@@ -38,37 +45,103 @@ struct AddPhotoView: View {
                 .background(Color.white, in: RoundedRectangle(cornerRadius: 14))
 
             Button("Send to scientists") {
-                app.submitPhoto(tide: tide, waves: waves, note: note)
+                Task { await send() }
             }
             .buttonStyle(.app(.primary))
+            .disabled(isTakingPhoto)
         }
         .navigationTitle("Add today's photo")
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    /// Camera view with a faint dashed outline of the earlier photo to line up with.
+    // MARK: Parts
+
+    /// Camera view (or the photo just taken) with a faint dashed outline of the earlier
+    /// photo to line up with.
     private var viewfinder: some View {
         ZStack {
             ZStack {
-                LiveBackdrop()
+                if let photo {
+                    Image(uiImage: photo)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    LiveBackdrop()
+                }
                 OldPhotoOutline()
             }
             .croppedLikePhoto()
+
             VStack {
-                Text("Line up with the old photo")
+                Text(photo == nil ? "Line up with the old photo" : "Photo taken")
                     .font(.caption.bold())
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(.regularMaterial, in: Capsule())
                 Spacer()
-                Circle()
-                    .stroke(Color.white, lineWidth: 4)
-                    .frame(width: 54, height: 54)
+                shutter
             }
             .padding(10)
         }
         .frame(height: 210)
         .clipShape(RoundedRectangle(cornerRadius: 20))
+    }
+
+    /// With the real camera on, a working shutter. Otherwise the same drawn ring as before.
+    @ViewBuilder
+    private var shutter: some View {
+        if app.useCamera {
+            Button {
+                Task { await shutterTapped() }
+            } label: {
+                ZStack {
+                    Circle()
+                        .stroke(Color.white, lineWidth: 4)
+                        .frame(width: 54, height: 54)
+                    if photo == nil {
+                        Circle()
+                            .fill(Color.white.opacity(0.85))
+                            .frame(width: 42, height: 42)
+                    } else {
+                        Image(systemName: "arrow.counterclockwise")
+                            .font(.title3.bold())
+                            .foregroundStyle(.white)
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+            .disabled(isTakingPhoto)
+            .accessibilityLabel(photo == nil ? "Take photo" : "Retake photo")
+        } else {
+            Circle()
+                .stroke(Color.white, lineWidth: 4)
+                .frame(width: 54, height: 54)
+        }
+    }
+
+    // MARK: Actions
+
+    /// Takes a photo, or clears the current one so it can be retaken.
+    private func shutterTapped() async {
+        if photo != nil {
+            photo = nil
+        } else {
+            await takePhoto()
+        }
+    }
+
+    private func takePhoto() async {
+        isTakingPhoto = true
+        photo = await CameraController.shared.capturePhoto()
+        isTakingPhoto = false
+    }
+
+    /// Takes a photo first if the camera is on and none has been taken, then sends.
+    private func send() async {
+        if app.useCamera, photo == nil {
+            await takePhoto()
+        }
+        app.submitPhoto(tide: tide, waves: waves, note: note, photo: photo)
     }
 }
 

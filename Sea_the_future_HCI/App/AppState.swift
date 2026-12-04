@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import Combine
 
 /// The single source of truth for the prototype: where the user is in the flow,
@@ -45,14 +46,15 @@ final class AppState: ObservableObject {
     }
 
     /// "Send to scientists" on S5. Replaces S5 with S7, so Back returns to the live view.
-    func submitPhoto(tide: Tide, waves: Waves, note: String) {
+    func submitPhoto(tide: Tide, waves: Waves, note: String, photo: UIImage?) {
         let contribution = Contribution(
             date: "Today",
             site: SiteData.site,
             tide: tide,
             waves: waves,
             note: note,
-            used: false
+            used: false,
+            photo: photo
         )
         contributions.insert(contribution, at: 0)
         if path.last == .addPhoto { path.removeLast() }
