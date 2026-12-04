@@ -27,12 +27,13 @@ struct SafetyView: View {
 
             checklist
 
-            DisclosureGroup("Why am I seeing this?") {
+            // Shown in full rather than behind a tap, because the low-fi participant missed the link.
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Why am I seeing this?")
+                    .font(.subheadline.bold())
                 Text("The edge is often closer than it looks on screen, so we ask every time.")
                     .foregroundStyle(Theme.mid)
-                    .padding(.top, 4)
             }
-            .tint(Theme.ink)
 
             NavigationLink("Start AR View", value: Screen.live)
                 .buttonStyle(.app(.primary))

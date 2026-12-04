@@ -26,6 +26,9 @@ struct LiveARView: View {
                     toolRail
                 }
                 Spacer()
+                if app.epoch.isFuture {
+                    predictionChip
+                }
                 if app.useCamera {
                     horizonHint
                 }
@@ -136,6 +139,28 @@ struct LiveARView: View {
                 ToolRailLabel(icon: "scope", text: "How sure?")
             }
         }
+    }
+
+    /// Shown for 2050 and 2100. Puts the likely range, and the way into How sure?, where
+    /// people are looking: the low-fi participant could not find How sure? on the side rail.
+    private var predictionChip: some View {
+        let range = SiteData.likelyRetreat(by: app.epoch, app.emissions)
+        return NavigationLink(value: Screen.howSure) {
+            HStack(spacing: 6) {
+                Text("Edge \(range.low)–\(range.high) \(app.units.symbol) closer by \(range.year)")
+                Text("How sure?")
+                    .bold()
+                Image(systemName: "chevron.right")
+                    .font(.caption2.bold())
+            }
+            .font(.caption)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(.regularMaterial, in: Capsule())
+            .foregroundStyle(Theme.ink)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityHint("Opens how sure this prediction is")
     }
 
     private var horizonHint: some View {

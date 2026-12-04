@@ -1,15 +1,16 @@
 import SwiftUI
 
-/// S6: how far the edge could move by 2050, and how certain that is.
+/// S6: how far the edge could move by 2050 (or 2100, if that is selected on the live view),
+/// and how certain that is.
 struct HowSureView: View {
     @EnvironmentObject private var app: AppState
     @State private var showSources = false
 
     var body: some View {
-        let range = SiteData.likelyRetreatBy2050(app.emissions)
+        let range = SiteData.likelyRetreat(by: app.epoch, app.emissions)
 
         Page {
-            Text("By 2050 the edge could be about")
+            Text("By \(range.year) the edge could be about")
                 .foregroundStyle(Theme.mid)
             Text("\(range.low) to \(range.high) \(app.units.symbol) closer")
                 .font(Theme.display(38))
@@ -19,7 +20,7 @@ struct HowSureView: View {
                 .padding(.vertical, 5)
                 .background(Theme.seafoam, in: Capsule())
 
-            RetreatRuler(emissions: app.emissions, range: range)
+            RetreatRuler(range: range)
 
             Text("What could change this")
                 .font(.headline)
@@ -50,15 +51,11 @@ struct HowSureView: View {
 
 /// Ruler from today's edge (left) to further inland (right), with the likely range highlighted.
 private struct RetreatRuler: View {
-    let emissions: Emissions
     let range: RetreatRange
 
     /// Start and end of the highlight, as fractions of the ruler's width.
     private var highlight: (from: CGFloat, to: CGFloat) {
-        switch emissions {
-        case .lower: return (from: 0.28, to: 0.60)
-        case .higher: return (from: 0.42, to: 0.84)
-        }
+        (from: range.rulerStart, to: range.rulerEnd)
     }
 
     var body: some View {
@@ -89,7 +86,7 @@ private struct RetreatRuler: View {
             }
         }
         .frame(height: 76)
-        .animation(.easeInOut, value: emissions)
+        .animation(.easeInOut, value: range.rulerStart)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Ruler from today to further inland, with the likely range highlighted")
     }

@@ -39,12 +39,12 @@ struct EpochOverlay: View {
                 painter.edgeLine(shift: epoch.edgeShift, colour: Theme.ink, width: 4, dash: [0.1, 8])
                 painter.label("Edge in \(epoch.label)", at: painter.point(8, 282 + epoch.edgeShift), colour: Theme.ink)
             case .y2050:
-                painter.seaLevel()
+                painter.seaLevel(for: epoch)
                 painter.band(shift: epoch.edgeShift, halfWidth: 9, colour: Theme.teal)
                 painter.edgeLine(shift: epoch.edgeShift, colour: Theme.teal, width: 3, dash: [10, 6])
                 painter.label("Likely edge, 2050", at: painter.point(8, 376), colour: Theme.teal)
             case .y2100:
-                painter.seaLevel()
+                painter.seaLevel(for: epoch)
                 painter.band(shift: epoch.edgeShift, halfWidth: 14, colour: Theme.coral)
                 painter.edgeLine(shift: epoch.edgeShift, colour: Theme.coral, width: 4)
                 painter.label("Likely edge, 2100", at: painter.point(150, 400), colour: Theme.coral)
@@ -108,11 +108,11 @@ private struct OverlayPainter {
     }
 
     /// The raised sea level, shown for future stops.
-    func seaLevel() {
+    func seaLevel(for epoch: Epoch) {
         let area = [point(0, 232), point(296, 232), point(296, 253), point(0, 298)]
         context.fill(Path(polygon: area), with: .color(Theme.teal.opacity(0.25)))
         line(Path(polyline: [point(0, 232), point(296, 232)]), colour: Theme.teal, width: 2, dash: [6, 4])
-        label("Sea +\(SiteData.seaRiseCentimetres) cm", at: point(8, 222), colour: Theme.teal)
+        label("Sea \(SiteData.seaRiseCentimetres(by: epoch)) cm higher than today", at: point(8, 222), colour: Theme.teal)
     }
 
     /// Flags the house as at risk, with a short leader line down to its roof.

@@ -23,7 +23,8 @@ final class AppState: ObservableObject {
 
     @Published var units: DistanceUnit = .metres
     @Published var textSize: TextSize = .medium
-    @Published var vibrate = true
+    /// Off by default: the low-fi participant did not want vibrations near the edge.
+    @Published var vibrate = false
     @Published var blurFaces = true
     @Published var useCamera = false
 

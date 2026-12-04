@@ -81,6 +81,8 @@ Xcode picks up any file you add inside `Sea_the_future_HCI/` automatically. You 
 
 - Home > Live AR View > tick the three boxes > live view.
 - Drag the time slider from 1950 through Now (in the middle) to 2100. Flip Lower | Higher to see the future lines move.
+- On 2050 or 2100, tap the "How sure?" chip above the slider to see the likely range.
+- On Explain, "Show on the cliff" goes back to the live view at 2050.
 - Long-press the dark "Edge: 9 m ahead" pill to show the Step back warning (facilitator trigger).
 - Right-hand buttons: Explain, Log photo, How sure?. Send to scientists leads to Your contribution, then My contributions.
 - For the real camera: Settings > Use the camera, on a real iPhone (the Simulator has no camera). Drag up or down on the live view to line the lines up with the real horizon.
