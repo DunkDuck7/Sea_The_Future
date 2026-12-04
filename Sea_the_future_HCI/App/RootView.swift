@@ -15,6 +15,8 @@ struct RootView: View {
         .fontDesign(.rounded)
         .dynamicTypeSize(app.textSize.dynamicTypeSize)
         .tint(Theme.ink)
+        // The design uses fixed light colours, so dark mode is not supported.
+        .preferredColorScheme(.light)
     }
 
     @ViewBuilder

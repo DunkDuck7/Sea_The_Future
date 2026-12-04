@@ -119,4 +119,5 @@ private struct TrackLayout {
         .padding()
         .background(Theme.seafoam)
         .environmentObject(AppState())
+        .preferredColorScheme(.light)
 }

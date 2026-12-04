@@ -45,6 +45,7 @@ A view used by only one screen is a `private struct` in that screen's file. Move
 
 ## Conventions
 
+- The app is **light mode only** (`.preferredColorScheme(.light)` on `RootView` and on sheets). Add it to any new sheet or standalone preview.
 - Use `Theme` colours and `Theme.display(_:)` for titles. Don't write colours inline (the scene's own palette in `CliffScene.swift` is the exception).
 - Buttons: `.buttonStyle(.app(.primary))`, `.app(.outline)`, `.app(.onDark)` or `.app(.onDarkOutline)`. This works on `NavigationLink` too.
 - Light, scrolling screens use `Page { ... }`. White panels use `.card()`.

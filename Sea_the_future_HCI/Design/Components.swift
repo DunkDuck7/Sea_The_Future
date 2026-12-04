@@ -63,5 +63,6 @@ struct SourcesSheet: View {
                 .buttonStyle(.app(.primary))
         }
         .presentationDetents([.medium])
+        .preferredColorScheme(.light)
     }
 }
