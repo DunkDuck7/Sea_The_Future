@@ -41,3 +41,10 @@ struct RootView: View {
         }
     }
 }
+
+// MARK: - Preview (shows in Xcode's Canvas: Editor > Canvas, or Option-Command-Return)
+
+#Preview("Whole app") {
+    RootView()
+        .environmentObject(AppState())
+}

@@ -734,3 +734,57 @@ struct MyContributionsView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 }
+
+// MARK: - Previews (shows in Xcode's Canvas: Editor > Canvas, or Option-Command-Return)
+// Each screen gets its own tab at the top of the Canvas. The camera is off in previews,
+// so the live view shows the drawn cliff scene.
+
+#Preview("Home") {
+    NavigationStack { HomeView() }
+        .environmentObject(AppState())
+}
+
+#Preview("Safety check") {
+    NavigationStack { SafetyView() }
+        .environmentObject(AppState())
+}
+
+#Preview("Live AR view") {
+    NavigationStack { LiveARView() }
+        .environmentObject(AppState())
+}
+
+#Preview("Explain") {
+    NavigationStack { ExplainView() }
+        .environmentObject(AppState())
+}
+
+#Preview("Log photo") {
+    NavigationStack { AddPhotoView() }
+        .environmentObject(AppState())
+}
+
+#Preview("How sure?") {
+    NavigationStack { HowSureView() }
+        .environmentObject(AppState())
+}
+
+#Preview("Your contribution") {
+    NavigationStack { ContributionView() }
+        .environmentObject(AppState())
+}
+
+#Preview("How it works") {
+    NavigationStack { HowItWorksView() }
+        .environmentObject(AppState())
+}
+
+#Preview("Settings") {
+    NavigationStack { SettingsView() }
+        .environmentObject(AppState())
+}
+
+#Preview("My contributions") {
+    NavigationStack { MyContributionsView() }
+        .environmentObject(AppState())
+}

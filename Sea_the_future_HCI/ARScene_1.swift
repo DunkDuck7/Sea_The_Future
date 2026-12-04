@@ -1,4 +1,7 @@
+// xcode: set sdk=iOS
+
 import SwiftUI
+import UIKit
 import AVFoundation
 
 // The drawn scene stands in for the camera when no camera is available (simulator, or
