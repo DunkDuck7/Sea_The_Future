@@ -15,10 +15,8 @@ struct LiveARView: View {
         ZStack {
             LiveBackdrop()
                 .ignoresSafeArea()
+            // In real-camera mode, OverlayStack applies the drag, pinch and twist alignment itself.
             OverlayStack()
-                .scaleEffect(app.useCamera ? app.overlayScale : 1)
-                .rotationEffect(.degrees(app.useCamera ? app.overlayRotation : 0))
-                .offset(app.useCamera ? app.overlayOffset : .zero)
                 .ignoresSafeArea()
             alignmentArea
 
