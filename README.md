@@ -86,7 +86,7 @@ Xcode picks up any file you add inside `Sea_the_future_HCI/` automatically. You 
 - Long-press the dark "Edge: 9 m ahead" pill to show the Step back warning (facilitator trigger).
 - Right-hand buttons: Explain, Log photo, How sure?. Send to scientists leads to Your contribution, then My contributions.
 - My contributions can also be opened straight from Home, without logging a new photo.
-- For the real camera: Settings > Prototype only > Use real camera, on a real iPhone (the Simulator has no camera). Drag up or down on the live view to line the lines up with the real horizon.
+- For the real camera: Settings > Prototype only > Use real camera, on a real iPhone (the Simulator has no camera). Drag, pinch or twist on the live view to fit the lines to the real edge (Reset puts them back).
 - With the real camera on, tap the shutter on Log photo to take a photo, and Retake photo to redo it. Send to scientists takes one for you if you haven't. The photo then appears on Your contribution and My contributions. Photos stay in memory on the phone and are never uploaded.
 - Record with Control Centre > Screen Recording.
 

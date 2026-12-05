@@ -17,8 +17,21 @@ final class AppState: ObservableObject {
     @Published var emissions: Emissions = .lower
     /// Shows the S8 "Step back" warning over the live view.
     @Published var showEdgeWarning = false
-    /// Vertical nudge, in points, that lines the overlay up with a real horizon.
-    @Published var overlayShift: CGFloat = 0
+    /// Manual alignment of the overlay with the real camera image (prototype-only real
+    /// camera mode). Ignored when the drawn scene is showing.
+    @Published var overlayOffset: CGSize = .zero
+    @Published var overlayScale: CGFloat = 1
+    @Published var overlayRotation: Double = 0
+
+    var isOverlayAligned: Bool {
+        overlayOffset != .zero || overlayScale != 1 || overlayRotation != 0
+    }
+
+    func resetOverlayAlignment() {
+        overlayOffset = .zero
+        overlayScale = 1
+        overlayRotation = 0
+    }
 
     // MARK: Settings (S10)
 

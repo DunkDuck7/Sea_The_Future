@@ -6,17 +6,21 @@ struct LiveARView: View {
     @EnvironmentObject private var app: AppState
     @Environment(\.dismiss) private var dismiss
 
-    /// The overlay's offset when the current drag began.
-    @State private var dragStartShift: CGFloat = 0
+    /// The overlay's alignment when the current drag, pinch or twist began.
+    @State private var offsetAtStart: CGSize = .zero
+    @State private var scaleAtStart: CGFloat = 1
+    @State private var rotationAtStart: Double = 0
 
     var body: some View {
         ZStack {
             LiveBackdrop()
                 .ignoresSafeArea()
             OverlayStack()
-                .offset(y: app.useCamera ? app.overlayShift : 0)
+                .scaleEffect(app.useCamera ? app.overlayScale : 1)
+                .rotationEffect(.degrees(app.useCamera ? app.overlayRotation : 0))
+                .offset(app.useCamera ? app.overlayOffset : .zero)
                 .ignoresSafeArea()
-            horizonDragArea
+            alignmentArea
 
             VStack(alignment: .leading, spacing: 10) {
                 topBar
@@ -48,26 +52,67 @@ struct LiveARView: View {
             }
         }
         .toolbar(.hidden, for: .navigationBar)
+        .onAppear {
+            offsetAtStart = app.overlayOffset
+            scaleAtStart = app.overlayScale
+            rotationAtStart = app.overlayRotation
+        }
     }
 
     // MARK: Parts
 
-    /// With the real camera on, dragging the background moves the lines up or down so
-    /// they can be lined up with the real horizon (manual registration).
-    private var horizonDragArea: some View {
+    /// With the real camera on, drag to move the lines, pinch to resize them and twist to
+    /// rotate them, so they can be fitted to a real edge (manual registration). A full
+    /// build would do this automatically with AR tracking and GPS.
+    private var alignmentArea: some View {
         Color.clear
             .contentShape(Rectangle())
-            .gesture(
-                DragGesture()
-                    .onChanged { drag in
-                        if app.useCamera {
-                            app.overlayShift = dragStartShift + drag.translation.height
-                        }
-                    }
-                    .onEnded { _ in
-                        dragStartShift = app.overlayShift
-                    }
-            )
+            .gesture(alignDrag)
+            .simultaneousGesture(alignPinch)
+            .simultaneousGesture(alignTwist)
+    }
+
+    private var alignDrag: some Gesture {
+        DragGesture()
+            .onChanged { drag in
+                guard app.useCamera else { return }
+                app.overlayOffset = CGSize(
+                    width: offsetAtStart.width + drag.translation.width,
+                    height: offsetAtStart.height + drag.translation.height
+                )
+            }
+            .onEnded { _ in
+                offsetAtStart = app.overlayOffset
+            }
+    }
+
+    private var alignPinch: some Gesture {
+        MagnifyGesture()
+            .onChanged { pinch in
+                guard app.useCamera else { return }
+                app.overlayScale = min(max(scaleAtStart * pinch.magnification, 0.5), 2.5)
+            }
+            .onEnded { _ in
+                scaleAtStart = app.overlayScale
+            }
+    }
+
+    private var alignTwist: some Gesture {
+        RotateGesture()
+            .onChanged { twist in
+                guard app.useCamera else { return }
+                app.overlayRotation = rotationAtStart + twist.rotation.degrees
+            }
+            .onEnded { _ in
+                rotationAtStart = app.overlayRotation
+            }
+    }
+
+    private func resetAlignment() {
+        app.resetOverlayAlignment()
+        offsetAtStart = .zero
+        scaleAtStart = 1
+        rotationAtStart = 0
     }
 
     private var topBar: some View {
@@ -169,13 +214,20 @@ struct LiveARView: View {
     }
 
     private var horizonHint: some View {
-        Text("Drag up or down to match the lines to the real horizon")
-            .font(.caption.bold())
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(.regularMaterial, in: Capsule())
-            .foregroundStyle(Theme.ink)
-            .frame(maxWidth: .infinity)
+        HStack(spacing: 10) {
+            Text("Drag, pinch or twist to fit the lines to the real edge")
+                .font(.caption.bold())
+            if app.isOverlayAligned {
+                Button("Reset") { resetAlignment() }
+                    .font(.caption.bold())
+                    .foregroundStyle(Theme.teal)
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background(.regularMaterial, in: Capsule())
+        .foregroundStyle(Theme.ink)
+        .frame(maxWidth: .infinity)
     }
 }
 
